@@ -1,6 +1,8 @@
 <img width="1290" height="747" alt="Screenshot_4" src="https://github.com/user-attachments/assets/1d4555c2-2675-4c03-a58d-040ee20d3c0f" />
 # Pokémon Legends: Arceus Recomp
 
+<a href="https://recomplauncher.com/game/arceuszada"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 ![Preview](<img width="1919" height="1079" alt="Screenshot_3" src="https://github.com/user-attachments/assets/4e930a93-3914-4649-8f87-85e3f8d4243d" />
 )
 
