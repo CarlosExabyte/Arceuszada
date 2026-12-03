@@ -1,0 +1,742 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Arceuszada",
+  "repo": "CarlosExabyte/Arceuszada",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Pokémon Legends: Arceus (.nsp, .xci, or extracted exefs + romfs folder, v1.0.0–v1.1.1)",
+      "role": "game",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "nsp",
+            "xci"
+          ],
+          "requires": [
+            "keys"
+          ]
+        },
+        {
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "label": "Nintendo Switch prod.keys",
+      "role": "key",
+      "shared": "switch.prod-keys"
+    },
+    {
+      "id": "update",
+      "label": "Pokémon Legends: Arceus update (.nsp, optional v1.1.1)",
+      "role": "update",
+      "optional": true,
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "nsp"
+          ],
+          "requires": [
+            "keys"
+          ]
+        }
+      ]
+    }
+  ],
+  "prepare": {
+    "program": [
+      "arceusrecomp.exe"
+    ],
+    "args": [
+      "--prepare",
+      "--game={input:game}",
+      "--keys={input:keys}",
+      "--update={input:update}"
+    ],
+    "label": "Extracting assets and recompiling game code for your PC",
+    "done": [
+      "{data}/extracted/lasgame.dll",
+      "{data}/extracted/lasgame.dll.id",
+      "{data}/extracted/exefs/main"
+    ],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": [
+      "arceusrecomp.exe"
+    ],
+    "args": [
+      "--play",
+      "--arceus"
+    ]
+  },
+  "saves": [
+    "{data}/save",
+    "{data}/arceus.ini"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/extracted"
+      }
+    ],
+    "saves": [
+      {
+        "path": "{data}/save"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "mods": [
+      {
+        "path": "{data}/mods"
+      }
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/arceus.ini"
+        }
+      ],
+      "new": {
+        "aspect": "unlocked",
+        "ultrawide_hud": "edges",
+        "fullscreen": "0",
+        "resolution": "1.5x",
+        "fps60": "1",
+        "target_fps": "60",
+        "present_mode": "mailbox",
+        "upscaler": "fsr1",
+        "antialias": "smaa",
+        "aniso16": "1",
+        "env_rim_fix": "1",
+        "render_distance": "1x",
+        "shadow_resolution": "1",
+        "low_vram": "0",
+        "stick_deadzone": "13",
+        "language": "auto",
+        "launcher_language": "auto",
+        "prompts": "auto",
+        "volume": "1.00"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "Display"
+    },
+    {
+      "id": "Graphics"
+    },
+    {
+      "id": "Controls"
+    },
+    {
+      "id": "Audio & Language"
+    }
+  ],
+  "settings": [
+    {
+      "id": "resolution",
+      "label": "Internal resolution",
+      "group": "Display",
+      "help": "Multiplier of the original 1080p internal render target.",
+      "defaults": {
+        "resolution": "1.5x"
+      },
+      "choices": [
+        {
+          "label": "Match window",
+          "set": {
+            "resolution": "match"
+          }
+        },
+        {
+          "label": "1x (1080p)",
+          "set": {
+            "resolution": "1x"
+          }
+        },
+        {
+          "label": "1.5x (1620p)",
+          "set": {
+            "resolution": "1.5x"
+          }
+        },
+        {
+          "label": "2x (4K)",
+          "set": {
+            "resolution": "2x"
+          }
+        },
+        {
+          "label": "3x",
+          "set": {
+            "resolution": "3x"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "resolution": "4x"
+          }
+        },
+        {
+          "label": "Dynamic",
+          "set": {
+            "resolution": "dynamic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "target_fps",
+      "label": "Frame rate",
+      "group": "Display",
+      "help": "Target frame rate at normal 1.0x gameplay speed.",
+      "defaults": {
+        "target_fps": "60",
+        "fps60": "1"
+      },
+      "choices": [
+        {
+          "label": "30 FPS (Original)",
+          "set": {
+            "target_fps": "30",
+            "fps60": "0"
+          }
+        },
+        {
+          "label": "60 FPS",
+          "set": {
+            "target_fps": "60",
+            "fps60": "1"
+          }
+        },
+        {
+          "label": "90 FPS",
+          "set": {
+            "target_fps": "90",
+            "fps60": "1"
+          }
+        },
+        {
+          "label": "120 FPS",
+          "set": {
+            "target_fps": "120",
+            "fps60": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fullscreen",
+      "label": "Window mode",
+      "group": "Display",
+      "defaults": {
+        "fullscreen": "0"
+      },
+      "choices": [
+        {
+          "label": "Windowed",
+          "set": {
+            "fullscreen": "0"
+          }
+        },
+        {
+          "label": "Fullscreen",
+          "set": {
+            "fullscreen": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aspect",
+      "label": "Aspect ratio",
+      "group": "Display",
+      "help": "Unlocked fills ultrawide (21:9, 32:9) and non-16:9 monitors natively.",
+      "defaults": {
+        "aspect": "unlocked"
+      },
+      "choices": [
+        {
+          "label": "Unlocked (Ultrawide)",
+          "set": {
+            "aspect": "unlocked"
+          }
+        },
+        {
+          "label": "Original (16:9)",
+          "set": {
+            "aspect": "original"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ultrawide_hud",
+      "label": "Ultrawide HUD",
+      "group": "Display",
+      "help": "Anchors corner HUD elements to the real left/right edges on 21:9 and 32:9 monitors while keeping menus centered.",
+      "defaults": {
+        "ultrawide_hud": "edges"
+      },
+      "choices": [
+        {
+          "label": "Edges",
+          "set": {
+            "ultrawide_hud": "edges"
+          }
+        },
+        {
+          "label": "Centered (16:9)",
+          "set": {
+            "ultrawide_hud": "centered"
+          }
+        }
+      ]
+    },
+    {
+      "id": "present_mode",
+      "label": "V-Sync",
+      "group": "Display",
+      "defaults": {
+        "present_mode": "mailbox"
+      },
+      "choices": [
+        {
+          "label": "Low latency (Mailbox)",
+          "set": {
+            "present_mode": "mailbox"
+          }
+        },
+        {
+          "label": "Smooth (FIFO)",
+          "set": {
+            "present_mode": "fifo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "render_distance",
+      "label": "Render distance",
+      "group": "Graphics",
+      "help": "Global draw distance multiplier for grass, trees, buildings, and terrain details.",
+      "defaults": {
+        "render_distance": "1x"
+      },
+      "choices": [
+        {
+          "label": "1x (Default)",
+          "set": {
+            "render_distance": "1x"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "render_distance": "2x"
+          }
+        },
+        {
+          "label": "3x",
+          "set": {
+            "render_distance": "3x"
+          }
+        },
+        {
+          "label": "5x",
+          "set": {
+            "render_distance": "5x"
+          }
+        },
+        {
+          "label": "8x (Extreme)",
+          "set": {
+            "render_distance": "8x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shadow_resolution",
+      "label": "Shadow resolution",
+      "group": "Graphics",
+      "help": "Lower or disable shadows to boost performance on older PCs and integrated GPUs.",
+      "defaults": {
+        "shadow_resolution": "1"
+      },
+      "choices": [
+        {
+          "label": "Off (Fastest)",
+          "set": {
+            "shadow_resolution": "off"
+          }
+        },
+        {
+          "label": "Low (0.5x)",
+          "set": {
+            "shadow_resolution": "half"
+          }
+        },
+        {
+          "label": "1x (Default)",
+          "set": {
+            "shadow_resolution": "1"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "shadow_resolution": "2"
+          }
+        },
+        {
+          "label": "3x",
+          "set": {
+            "shadow_resolution": "3"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "shadow_resolution": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "low_vram",
+      "label": "Low VRAM / Old PC mode",
+      "group": "Graphics",
+      "help": "Caps Vulkan vertex/buffer cache budget to 192 MB to prevent hitching on 2–4 GB GPUs.",
+      "defaults": {
+        "low_vram": "0"
+      },
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "low_vram": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "low_vram": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "upscaler",
+      "label": "Upscaling",
+      "group": "Graphics",
+      "defaults": {
+        "upscaler": "fsr1"
+      },
+      "choices": [
+        {
+          "label": "AMD FSR 1",
+          "set": {
+            "upscaler": "fsr1"
+          }
+        },
+        {
+          "label": "Bilinear",
+          "set": {
+            "upscaler": "bilinear"
+          }
+        }
+      ]
+    },
+    {
+      "id": "antialias",
+      "label": "Anti-aliasing",
+      "group": "Graphics",
+      "defaults": {
+        "antialias": "smaa"
+      },
+      "choices": [
+        {
+          "label": "SMAA",
+          "set": {
+            "antialias": "smaa"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "antialias": "off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aniso16",
+      "label": "Texture filtering",
+      "group": "Graphics",
+      "defaults": {
+        "aniso16": "1"
+      },
+      "choices": [
+        {
+          "label": "High (16x Anisotropic)",
+          "set": {
+            "aniso16": "1"
+          }
+        },
+        {
+          "label": "Original",
+          "set": {
+            "aniso16": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stick_deadzone",
+      "label": "Stick deadzone",
+      "group": "Controls",
+      "help": "Smooth radial deadzone (%) for analog sticks to prevent map cursor drift.",
+      "defaults": {
+        "stick_deadzone": "13"
+      },
+      "slider": {
+        "key": "stick_deadzone",
+        "min": 0,
+        "max": 35,
+        "step": 1,
+        "format": "%d"
+      }
+    },
+    {
+      "id": "prompts",
+      "label": "Button prompts",
+      "group": "Controls",
+      "defaults": {
+        "prompts": "auto"
+      },
+      "choices": [
+        {
+          "label": "Auto",
+          "set": {
+            "prompts": "auto"
+          }
+        },
+        {
+          "label": "Nintendo",
+          "set": {
+            "prompts": "nintendo"
+          }
+        },
+        {
+          "label": "Xbox",
+          "set": {
+            "prompts": "xbox"
+          }
+        },
+        {
+          "label": "PlayStation",
+          "set": {
+            "prompts": "playstation"
+          }
+        },
+        {
+          "label": "Keyboard",
+          "set": {
+            "prompts": "keyboard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "label": "Game language",
+      "group": "Audio & Language",
+      "help": "Overrides the in-game text language (menus, dialogues, and Pokémon names) non-destructively without modifying your save file.",
+      "defaults": {
+        "language": "auto"
+      },
+      "choices": [
+        {
+          "label": "Auto",
+          "set": {
+            "language": "auto"
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "language": "en-US"
+          }
+        },
+        {
+          "label": "Español",
+          "set": {
+            "language": "es"
+          }
+        },
+        {
+          "label": "Français",
+          "set": {
+            "language": "fr"
+          }
+        },
+        {
+          "label": "Deutsch",
+          "set": {
+            "language": "de"
+          }
+        },
+        {
+          "label": "Italiano",
+          "set": {
+            "language": "it"
+          }
+        },
+        {
+          "label": "日本語 (Japanese)",
+          "set": {
+            "language": "ja"
+          }
+        },
+        {
+          "label": "한국어 (Korean)",
+          "set": {
+            "language": "ko"
+          }
+        },
+        {
+          "label": "简体中文 (Chinese Simplified)",
+          "set": {
+            "language": "zh-Hans"
+          }
+        },
+        {
+          "label": "繁體中文 (Chinese Traditional)",
+          "set": {
+            "language": "zh-Hant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "launcher_language",
+      "label": "Launcher & F1 menu language",
+      "group": "Audio & Language",
+      "help": "Display language for the Arceus Recomp start screen and F1/ESC menus (includes all 9 official game languages plus Portuguese UI).",
+      "defaults": {
+        "launcher_language": "auto"
+      },
+      "choices": [
+        {
+          "label": "Auto",
+          "set": {
+            "launcher_language": "auto"
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "launcher_language": "en"
+          }
+        },
+        {
+          "label": "Português (UI)",
+          "set": {
+            "launcher_language": "pt"
+          }
+        },
+        {
+          "label": "Español",
+          "set": {
+            "launcher_language": "es"
+          }
+        },
+        {
+          "label": "Français",
+          "set": {
+            "launcher_language": "fr"
+          }
+        },
+        {
+          "label": "Deutsch",
+          "set": {
+            "launcher_language": "de"
+          }
+        },
+        {
+          "label": "Italiano",
+          "set": {
+            "launcher_language": "it"
+          }
+        },
+        {
+          "label": "日本語 (Japanese)",
+          "set": {
+            "launcher_language": "ja"
+          }
+        },
+        {
+          "label": "한국어 (Korean)",
+          "set": {
+            "launcher_language": "ko"
+          }
+        },
+        {
+          "label": "简体中文 (Chinese Simplified)",
+          "set": {
+            "launcher_language": "zh-Hans"
+          }
+        },
+        {
+          "label": "繁體中文 (Chinese Traditional)",
+          "set": {
+            "launcher_language": "zh-Hant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "label": "Master volume",
+      "group": "Audio & Language",
+      "defaults": {
+        "volume": "1.00"
+      },
+      "slider": {
+        "key": "volume",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "format": "%.2f"
+      }
+    }
+  ],
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "vulkan": "1.2"
+      }
+    }
+  },
+  "exit_codes": {
+    "0": "ok"
+  }
+}
