@@ -108,6 +108,13 @@
       }
     ]
   },
+  "actions": [
+    {
+      "id": "mods",
+      "label": "Open Mods Folder",
+      "open": "mods"
+    }
+  ],
   "config": [
     {
       "id": "main",
